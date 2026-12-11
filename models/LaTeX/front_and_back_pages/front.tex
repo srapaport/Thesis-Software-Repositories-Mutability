@@ -1,0 +1,189 @@
+%%% JURY
+
+% Lors du premier dépôt de la thèse le nom du président n'est pas connu, le
+% choix du président se fait par les membres du Jury juste avant la soutenance.
+% La précision est apportée sur la couverture lors du second dépôt
+% Choice of the jury's president is made during the defense. Thus, it must be
+% specified only for the second file deposition in ADUM.
+
+% Tous les membres du juty listés doivent avoir été présents lors de la
+% soutenance
+% All the jury members listed here must have been present during the defense.
+
+%%% Encadrement %%%
+% Directeur de thèse / Thesis supervisor
+\newcommand{\supervisor}{Laurent Pautet}
+\newcommand{\supervisorfunction}{Professeur à Télécom Paris}
+%
+% Co-directeur de thèse / Thesis co-supervisor
+\newcommand{\cosupervisorA}{Stefano Zacchiroli}
+\newcommand{\cosupervisorAfunction}{professeur à Télécom Paris}
+\newcommand{\cosupervisorB}{Samuel Tardieu}
+\newcommand{\cosupervisorBfunction}{maître de conférences à Télécom Paris}
+
+%%% Membres du jury / Jury members %%%%%
+\newcommand{\jurynameA}{Yvon Kermarrec}
+\newcommand{\juryadressA}{Professeur, IMT-Atlantic}
+\newcommand{\juryroleA}{Président \& Rapporteur}
+
+\newcommand{\jurynameB}{Samia Bouzefrane}
+\newcommand{\juryadressB}{Professeure, CNAM}
+\newcommand{\juryroleB}{Rapporteuse}
+
+\newcommand{\jurynameC}{Christelle Urtado}
+\newcommand{\juryadressC}{Professeure, IMT-Mines d'Ales}
+\newcommand{\juryroleC}{Examinatrice}
+
+\newcommand{\jurynameD}{Olivier Zendra}
+\newcommand{\juryadressD}{Chargé de Recherche, INRIA}
+\newcommand{\juryroleD}{Examinateur}
+
+%%% Invittés / Invited %%%%
+% \newcommand{\inviteA}{Samuel Tardieu}
+% \newcommand{\inviteadressA}{Maître de Conférence, Télécom Paris}
+% \newcommand{\inviteroleA}{Co-Encadrant}
+
+\newcommand{\inviteA}{Gregory Blanc}
+\newcommand{\inviteadressA}{Maître de Conférence, Télécom SudParis}
+\newcommand{\inviteroleA}{Invité}
+
+%% Il est possible d'ajouter des membres supplémentaires selon le même modèle
+%% More jury members can be added according to the same model
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Cover page layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}lm{#1}}
+
+\usepackage{setspace}
+\usepackage[absolute,overlay]{textpos}
+
+%%%% DO NOT CHANGE HERE %%%%%%
+% Doctoral school
+\def\edipp{EDIPP}
+\def\edmh{EDMH}
+
+\ifx\ED\edmh%
+  \newcommand{\ecodoctitle}{École doctorale de Mathématiques Hadamard}
+  \newcommand{\ecodocnum}{574}
+\else
+  \newcommand{\ecodoctitle}{École doctorale de l'Institut Polytechnique de Paris}
+  \newcommand{\ecodocnum}{626}
+\fi
+
+\newcommand{\ecodocacro}{\ED}
+\newcommand{\logoEd}{\ED}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\renewcommand*{\maketitle}{%
+  \thispagestyle{empty}
+  \DeclareGraphicsExtensions{.pdf,.png}
+  {%
+    %TexGyre Heros / Helvetica
+    \fontfamily{qhv}\selectfont
+    \fontsize{12pt}{14pt}\selectfont
+
+    \begin{textblock}{4}(0,0)
+      \textblockcolour{black}
+      \noindent\includegraphics[height=\paperheight]{front_and_back_pages/media/bande}
+    \end{textblock}
+
+    %???
+    \color{black} \hfill \vfill \ecodocnum
+
+    \begin{textblock}{1}(0.6,4)
+      {\fontsize{14pt}{12pt}\selectfont{\rotatebox{90}{\color{white}{NNT : \NNT}}}}
+    \end{textblock}
+
+    \begin{textblock*}{6.5cm}(6.8cm,0.4cm)
+      \textblockcolour{white}
+      \noindent\includegraphics[keepaspectratio,width=\textwidth,height=2.45cm]{front_and_back_pages/media/etab/\logoEt}
+    \end{textblock*}
+
+    \begin{textblock*}{6.5cm}(14.0cm,0.4cm)
+      \textblockcolour{white}
+      \noindent\includegraphics[keepaspectratio,width=\textwidth,height=2.45cm]{front_and_back_pages/media/ed/\logoEd}
+    \end{textblock*}
+
+    %% Texte
+    \begin{textblock*}{13.7cm}(6.8cm,4cm)
+      \textblockcolour{white}
+      \color{black}
+      \begin{center}
+        \fontsize{24pt}{28pt}\selectfont\expanded{\PhDTitle}
+      \end{center}
+
+      \bigskip
+      \vfill
+      \begin{flushright}
+        {\fontsize{12pt}{14pt}\selectfont
+          \textbf{Thèse de doctorat de l'Institut Polytechnique de Paris}
+        }
+
+        \medskip
+        {\fontsize{11pt}{12pt}\selectfont
+          ED n$^{\circ}$\ecodocnum{}~: \ecodoctitle~(\ecodocacro)\\
+          Spécialité de doctorat~: \PhDspeciality\\
+          Établissement de préparation de la thèse \PhDworkingplace
+        }
+
+        \bigskip
+        \begin{flushleft}
+        {\fontsize{12pt}{14pt}\selectfont
+          Thèse préparée sous la direction de \supervisor, \supervisorfunction{}
+          et co-encadrée par \cosupervisorA, \cosupervisorAfunction{} et
+          \cosupervisorB, \cosupervisorBfunction.
+        }
+        \end{flushleft}
+        \bigskip
+        \vfill
+        \vfill
+        {\fontsize{9pt}{11pt}\selectfont Thèse présentée et soutenue à \defenseplace, le \defensedate, par} \\ \bigskip
+        \vfill
+        {\fontsize{16pt}{18pt}\selectfont\textbf{\textsc{\PhDname}}} %% Nom du docteur
+        \vfill
+        %\bigskip
+      \end{flushright}
+
+      \color{black}
+      %% Jury
+      \begin{flushleft}
+        \textbf{\fontsize{12pt}{14pt}\selectfont Composition du Jury~:}
+      \end{flushleft}
+      %% Members of the jury
+      \label{jury}
+      {\fontsize{9pt}{11pt}\selectfont
+        \begin{flushleft}
+
+          \begin{tabular}{@{} L{9.1cm} R{4.5cm}}
+            {\fontsize{10pt}{12pt}\selectfont\jurynameA}  \\ \juryadressA & \juryroleA \\[5pt]
+            {\fontsize{10pt}{12pt}\selectfont\jurynameB}  \\ \juryadressB & \juryroleB \\[5pt]
+            {\fontsize{10pt}{12pt}\selectfont\jurynameC}  \\ \juryadressC & \juryroleC \\[5pt]
+            {\fontsize{10pt}{12pt}\selectfont\jurynameD}  \\ \juryadressD & \juryroleD \\[5pt]
+          \end{tabular}
+
+        \end{flushleft}
+
+        \begin{flushleft}
+          Invités et autres membres du jury:
+          \medskip
+
+          \begin{tabular}{@{} L{9.1cm} R{4.5cm}}
+            \inviteA  \\ \inviteadressA & \inviteroleA \\[5pt]
+          \end{tabular}
+
+          \bigskip
+          \vfill
+          \vfill
+          % {\fontsize{8pt}{9.5pt}\selectfont*Tel qu'ils apparait sur le procès-verbal de soutenance}
+        \end{flushleft}
+      }
+    \end{textblock*}
+
+    \clearpage
+    \normalsize
+  }
+}

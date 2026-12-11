@@ -1,0 +1,69 @@
+\cleardoublepage
+\pagestyle{empty}
+\cleartoevenpage
+{%
+ \fontfamily{qtm}\selectfont
+ \fontsize{9pt}{10pt}\selectfont
+ \setlength\fboxsep{1em}
+
+
+  %%% Français
+  \begin{center}
+    \fcolorbox{black}{white}{\parbox{\textwidth}{
+        {\bfseries Titre:} \PhDTitleFR
+        \medskip
+
+        %%%Mots clés en français, séprarés par des ; / Keywords in french, separated by ;
+        {\bfseries Mots clés:} \keywordsFR
+        \vspace{-2mm}
+
+        %%% Résumé en français / abstract in french
+        \begin{multicols}{2}
+          {\bfseries Résumé:}
+          \hyphenpenalty=10000
+          \exhyphenpenalty=10000
+          \sloppy
+          \abstractFR
+        \end{multicols}
+      }}
+  \end{center}
+
+  \vspace*{0mm}
+
+  %%% English
+  \begin{center}
+    \fcolorbox{black}{white}{\parbox{\textwidth}{
+        {\bfseries Title:} \PhDTitleEN
+
+        \medskip
+
+        %%%Mots clés en anglais, séprarés par des ; / Keywords in English, separated by ;
+        {\bfseries Keywords:}  \keywordsEN %%3 à 6 mots clés%%
+        \vspace{-2mm}
+        \begin{multicols}{2}
+
+          %%% Résumé en anglais / abstract in English
+          {\bfseries Abstract:}
+          \hyphenpenalty=10000
+          \exhyphenpenalty=10000
+          \sloppy
+          \abstractEN
+        \end{multicols}
+      }}
+  \end{center}
+
+
+  \begin{textblock*}{161mm}(20mm,270mm)
+    \textblockcolor{white}
+    \color{black}
+    {\bfseries\noindent Institut Polytechnique de Paris	         }
+
+    \noindent
+    \noindent 91120 Palaiseau, France
+  \end{textblock*}
+
+  \begin{textblock*}{20mm}(175mm,265mm)
+    \textblockcolor{white}
+    \includegraphics[width=10mm]{front_and_back_pages/media/IPPARIS-petit}
+  \end{textblock*}
+}
