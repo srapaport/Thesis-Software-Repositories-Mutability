@@ -1,170 +1,24 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Modèle pour la 4ème de couverture des thèses préparées à l'Institut Polytechnique de Paris, basé sur le modèle produit par Nikolas STOTT / Template for back cover of thesis made at Institut Polytechnique de Paris, based on the template made by Nikolas STOTT
-%%% Mis à jour par Aurélien ARNOUX (École polytechnique)/ Updated by Aurélien ARNOUX (École polytechnique)
-%%% Les instructions concernant chaque donnée à remplir sont données en bloc de commentaire / Rules to fill this file are given in comment blocks
-%%% ATTENTION Ces informations doivent tenir sur une seule page une fois compilées / WARNING These informations must contain in no more than one page once compiled
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Version du 28 avril 2020 : utilisation de .png au lieu de .jpg pour les logos
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,12pt]{memoir}
 
-\documentclass[a4paper]{article}
+\usepackage{etex}
+\usepackage{fixltx2e}
+\usepackage{cmap}
 \usepackage[utf8]{inputenc}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{geometry}
-\geometry{
-left=16mm,
-top=30mm,
-right=16mm,
-bottom=30mm
-}
-\usepackage{xcolor}
-\usepackage[absolute,overlay]{textpos}
-\usepackage{graphicx}
-\usepackage{lipsum}
-\usepackage{array}
-\usepackage{caption}
+\usepackage[T1]{fontenc}
+\usepackage[babel]{microtype}
+\usepackage[english,french]{babel}
+\usepackage[a4paper,margin=30mm]{geometry}
 \usepackage{multicol}
-\usepackage{siunitx}
-\setlength{\columnseprule}{0pt}
-\setlength\columnsep{10pt}
+\usepackage{lipsum}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage[hidelinks]{hyperref}
 
-\usepackage[french]{babel}
-
-\label{form}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Formulaire / Form
-%%% Remplacer les paramètres des \newcommand par les informations demandées / Replace \newcommand parameters by asked informations
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\newcommand{\logoEd}{EDIPP}																		%% Logo de l'école doctorale. Indiquer le sigle (EDIPP, EDMH) / Doctoral school logo. Indicate the acronym : EDMH, EDIPP
-\newcommand{\PhDTitleFR}{L'impact de la mutabilité des dépôts pour l'intégrité logicielle et la sécurité de la chaîne d'approvisionnement}													%% Titre de la thèse en français / Thesis title in french
-\newcommand{\keywordsFR}{contrôle de version, intégrité des dépôts, chaîne d'approvisionnement logicielle, Git, Software Heritage, ingénierie logicielle empirique}	%% Mots clés en français, séprarés par des , / Keywords in french, separated by ,
-\newcommand{\abstractFR}{%
-Les logiciels modernes sont faits de nombreux projets publics maintenus par des tiers.
-Les réutiliser fait gagner du temps, mais crée une chaîne de confiance~: les utilisateurs dépendent de travail hébergé ailleurs et supposent qu'une version publiée contient toujours le même code.
-
-Les outils de partage logiciel ne garantissent pas cela.
-Un nom de version peut désigner un autre contenu, et l'historique visible d'un projet peut être réécrit.
-Ces changements sont souvent légitimes, mais ils peuvent aussi empêcher de reconstruire un programme, modifier ce que reçoivent les utilisateurs, effacer des preuves utiles ou diriger l'automatisation vers un code malveillant.
-La page actuelle d'un projet ne peut pas prouver qu'il est resté inchangé.
-
-Cette thèse mesure le problème grâce à Software Heritage, archive publique qui sauvegarde les projets au fil du temps.
-Comparer d'anciennes et nouvelles copies révèle ce que le site d'origine ne montre plus.
-La première étude trouve des millions de modifications de tags dans environ 189~000 projets~; certaines font qu'un même tag mène à un autre code.
-La deuxième trouve des millions de réécritures d'historiques dans plus d'un million de projets.
-Celles-ci comprennent des changements de licences et des retraits de fichiers dont le nom évoque des mots de passe ou des clés privées.
-La thèse propose aussi un nouvel outil pour détecter ces réécritures.
-
-La troisième étude examine des copies archivées de fichiers supprimés.
-Environ une sur onze contient des motifs de secret, et beaucoup de clés privées apparentes ont la structure de vraies clés, non de textes factices.
-Cela ne montre pas si elles accordent encore un accès, mais prouve qu'effacer un secret de l'historique visible ne supprime pas toutes ses copies.
-
-La thèse propose de lier les logiciels à une copie exacte vérifiable plutôt qu'à un nom pratique pour répondre à une partie de ces problèmes.
-Des archives indépendantes devraient conserver les preuves des changements, et des outils alerter lorsque noms ou historiques de confiance subissent des modifications.
-Une clé divulguée doit aussi être annulée par le service qui l'accepte, pas seulement effacée du dépôt.
-Toute modification n'est pas nécessairement dangereuse, mais la confiance doit reposer sur des preuves qui survivent aux dernières modifications.
-}															%% Résumé en français / abstract in french
-
-\newcommand{\PhDTitleEN}{The Impact of Repository Mutability for Software Integrity and Supply-Chain Security}													%% Titre de la thèse en anglais / Thesis title in english
-\newcommand{\keywordsEN}{version control, repository integrity, software supply chain, Git, Software Heritage, empirical software engineering}	%% Mots clés en anglais, séprarés par des , / Keywords in english, separated by ,
-\newcommand{\abstractEN}{%
-Modern software combines many public projects maintained by different people. Reusing them saves time, but creates a chain of trust: users depend on work hosted elsewhere and often assume that a published version will always contain the same code.
-
-Software-sharing tools do not guarantee this.
-A version name can point to different content at different times, and a project's visible history can be rewritten.
-These changes are often legitimate, but they can also prevent a program from being rebuilt, change what users receive without warning, erase useful evidence, or redirect automated systems towards malicious code.
-The project's current page cannot prove that it remained unchanged.
-
-This thesis measures the problem using Software Heritage, a public archive that saves projects over time.
-Comparing old and new copies reveals changes that the original website no longer shows.
-The first study finds millions of changes to version labels in about 189,000 projects; some make the same label lead to different code.
-The second finds millions of rewrites of published histories in more than one million projects.
-These include licence changes and removals of files whose names suggest passwords or private keys.
-The thesis also provides a novel tool for detecting such rewrites.
-
-The third study examines archived copies of removed files.
-About one in eleven contains patterns resembling secrets, and many apparent private keys do not have the structure of placeholders but of real keys.
-This does not show whether they still provide access, but proves that deleting a secret from visible history does not make every copy disappear.
-
-The thesis proposes that linking software to an exact, verifiable copy, rather than only to a convenient name can solve some of these concerns.
-Independent archives should preserve evidence of changes, and tools should warn users when trusted names or histories move.
-A leaked key must also be cancelled by the service that accepts it, not merely deleted from a project.
-Not every change is harmful, but trust must rely on evidence that survives later edits.
-}																%% Résumé en anglais / abstract in english
-
-\label{layout}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%% Mise en page / Page layout      
-%%% NE RIEN MODIFIER / DO NOT MODIFY
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{config.tex}
+\input{front_and_back_pages/front.tex}
 
 \begin{document}
-\pagestyle{empty}
-
-%%% Logo de l'école doctorale. Le nom du fichier correspond au sigle de l'ED / Doctoral school logo. Filename correspond to doctoral school acronym
-%%% Les noms valides sont / Valid names are : EDMH, (EDIPP)
-\begin{textblock*}{61mm}(16mm,3mm)
-	\noindent\includegraphics[height=24mm]{media/ed/\logoEd.png}
-\end{textblock*}
-
-
-
-%%%Titre de la thèse en français / Thesis title in french
-\begin{center}
-\fcolorbox{black}{white}{\parbox{0.95\textwidth}{
-{\bf Titre:} \PhDTitleFR 
-\medskip
-
-%%%Mots clés en français, séprarés par des ; / Keywords in french, separated by ;
-{\bf Mots clés:} \keywordsFR 
-\vspace{-2mm}
-
-%%% Résumé en français / abstract in french
-\begin{multicols}{2}
-{\bf Résumé:} 
-\abstractFR 
-\end{multicols}
-}}
-\end{center}
-
-\vspace*{0mm}
-
-%%%Titre de la thèse en anglais / Thesis title in english
-\begin{center}
-\fcolorbox{black}{white}{\parbox{0.95\textwidth}{
-{\bf Title:} \PhDTitleEN 
-
-\medskip
-
-%%%Mots clés en anglais, séprarés par des ; / Keywords in english, separated by ;
-{\bf Keywords:}  \keywordsEN %%3 à 6 mots clés%%
-\vspace{-2mm}
-\begin{multicols}{2}
-	
-%%% Résumé en anglais / abstract in english
-{\bf Abstract:} 
-\abstractEN
-\end{multicols}
-}}
-\end{center}
-
-
-\begin{textblock*}{161mm}(10mm,270mm)
-\color{black}
-{\bf\noindent Institut Polytechnique de Paris	         }
-
-\noindent
-\noindent 91120 Palaiseau, France 
-\end{textblock*}
-
-\begin{textblock*}{20mm}(175mm,265mm)
-\includegraphics[width=20mm]{media/IPPARIS-petit}
-\end{textblock*}
-
+\let\cleardoublepage\relax
+\let\cleartoevenpage\relax
+\input{front_and_back_pages/back.tex}
 \end{document}
